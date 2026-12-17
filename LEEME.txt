@@ -1,0 +1,24 @@
+WEB ONDEC · Portada renovada (versión estática)
+================================================
+
+Cómo verla en tu computadora
+  Abre index.html con doble clic (Chrome, Edge o Firefox).
+
+Cómo subirla a Hostinger
+  1. Entra a hPanel > Administrador de archivos > public_html.
+  2. Sube TODO el contenido de esta carpeta (incluido el archivo oculto .htaccess).
+  3. Cada vez que cambies estilos o JS, sube también index.html y cambia el número
+     ?v=20261217 por la fecha nueva, para que nadie vea la versión vieja en caché.
+
+Qué editar
+  - Textos y enlaces: index.html
+  - Colores y tipografías: styles.css (al inicio, en :root)
+  - Botón "Acceso privado": hoy no redirige a nada. Para que lleve a una página,
+    escribe el enlace en lib/manifest.js, en privateAccessUrl.
+  - Fotos: assets/img (formato .webp)
+
+Importante
+  Los menús y tarjetas enlazan a las páginas actuales de ondecperu.org
+  (nuestro equipo, normas, biblioteca, etc.). Si se reemplaza todo el WordPress por
+  esta portada, esas páginas dejarían de existir: hay que mantener el WordPress para
+  ellas o rehacerlas también en estático.
