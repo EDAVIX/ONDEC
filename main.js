@@ -228,6 +228,7 @@
       slides[cur].querySelectorAll("a").forEach(function (a) { a.removeAttribute("tabindex"); });
       dots[cur].setAttribute("aria-selected", "true");
       if (num) num.textContent = ("0" + (cur + 1)).slice(-2);
+      hero.setAttribute("data-current", cur);
     }
     function restart() {
       clearInterval(timer);

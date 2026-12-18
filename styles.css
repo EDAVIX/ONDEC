@@ -165,10 +165,16 @@ em { font-style: italic; }
 .hero-shade {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(90deg, rgba(10,42,22,.92) 0%, rgba(10,42,22,.72) 40%, rgba(10,42,22,.25) 75%, rgba(10,42,22,.1) 100%),
-    linear-gradient(0deg, rgba(10,42,22,.7) 0%, transparent 35%);
+    linear-gradient(90deg, rgba(10,42,22,.9) 0%, rgba(10,42,22,.78) 30%, rgba(10,42,22,.35) 55%, rgba(10,42,22,0) 75%),
+    linear-gradient(0deg, rgba(10,42,22,.6) 0%, transparent 28%);
 }
 .hero-content { padding: 90px 0 150px; }
+.hero-shade::after {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease;
+  background: linear-gradient(90deg, rgba(10,42,22,.55) 0%, rgba(10,42,22,.45) 45%, rgba(10,42,22,.12) 75%, transparent 100%);
+}
+.hero[data-current="1"] .hero-shade::after { opacity: 1; }
+.hero-img[data-hero-img] { object-position: center center; }
 .hero-slides { display: grid; }
 .hero-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
 .hero-slide.is-active { opacity: 1; visibility: visible; transition: opacity .9s ease .25s, visibility 0s; }
@@ -208,6 +214,7 @@ em { font-style: italic; }
   margin: 0 0 24px; max-width: 13ch;
 }
 .hero-title em { font-weight: 300; color: #d9f2df; }
+.hero-slide .hero-title, .hero-slide .hero-sub { text-shadow: 0 2px 18px rgba(5,25,12,.45); }
 .hero-sub { font-size: clamp(1.02rem, 1.4vw, 1.2rem); max-width: 540px; color: rgba(255,255,255,.86); margin: 0 0 36px; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
@@ -612,6 +619,7 @@ em { font-style: italic; }
   .hero { min-height: min(88vh, 760px); min-height: min(88svh, 760px); }
   .hero-content { padding: 64px 0 170px; }
   .hero-shade { background: linear-gradient(180deg, rgba(10,42,22,.55) 0%, rgba(10,42,22,.85) 60%, rgba(10,42,22,.95) 100%); }
+  .hero-shade::after { background: rgba(10,42,22,.35); }
   .hero-notice-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero-actions .btn { width: 100%; justify-content: center; }
   .hero-controls { left: 24px; right: 24px; bottom: 150px; justify-content: space-between; gap: 10px; }
